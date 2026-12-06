@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | Crop Disease Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #243328;
+            padding: 30px 18px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #246b3b;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #68766c;
+        }
+
+        .back-btn {
+            background: #246b3b;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #174c29;
+        }
+
+        .summary {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .summary h2 {
+            color: #246b3b;
+            font-size: 28px;
+        }
+
+        .summary p {
+            color: #68766c;
+            margin-top: 5px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .history-card img {
+            width: 115px;
+            height: 115px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .details h3 {
+            color: #246b3b;
+            margin-bottom: 10px;
+        }
+
+        .details p {
+            margin: 7px 0;
+            color: #526057;
+            word-break: break-word;
+        }
+
+        .confidence {
+            display: inline-block;
+            background: #e5f5e9;
+            color: #246b3b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .empty h2 {
+            color: #246b3b;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #68766c;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .history-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .history-card img {
+                width: 100%;
+                height: 190px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Prediction History</h1>
+            <p>View your previous crop disease predictions.</p>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="back-btn">
+            Back to Home
+        </a>
+    </div>
+
+    <div class="summary">
+        <h2>{{ history|length }}</h2>
+        <p>Total saved predictions</p>
+    </div>
+
+    {% if history %}
+
+        {% for record in history %}
+
+        <div class="history-card">
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + record['image_filename']) }}"
+                alt="Uploaded crop leaf"
+            >
+
+            <div class="details">
+
+                <h3>{{ record['disease'] }}</h3>
+
+                <p>
+                    <strong>Prediction ID:</strong>
+                    {{ record['id'] }}
+                </p>
+
+                <p>
+                    <strong>Confidence:</strong>
+                    <span class="confidence">
+                        {{ "%.2f"|format(record['confidence']) }}%
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ record['created_at'] }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Prediction History Found</h2>
+            <p>Upload a crop leaf image to create your first prediction record.</p>
+
+            <a href="{{ url_for('index') }}" class="back-btn">
+                Start Prediction
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,520 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f3f7f2;
+    color: #1f3028;
+    font-family: Arial, sans-serif;
+    line-height: 1.55;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ==============================
+   NAVIGATION HEADER
+============================== */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px max(5%, calc((100% - 1050px) / 2));
+    background: #173d2b;
+    color: white;
+    flex-wrap: wrap;
+}
+
+.top a {
+    color: white;
+    text-decoration: none;
+}
+
+.top a:hover {
+    color: #c8f0d1;
+}
+
+.leaf {
+    font-size: 24px;
+}
+
+.status {
+    font-size: 13px;
+    color: #c8f0d1;
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.wrap {
+    width: 100%;
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    padding: 28px 4px;
+}
+
+.eyebrow {
+    color: #25834d;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin: 8px 0;
+}
+
+.hero p {
+    color: #5b6d62;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.chips span {
+    background: #e1f0e4;
+    color: #24623a;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+/* ==============================
+   PANELS AND CARDS
+============================== */
+
+.panel {
+    background: white;
+    border: 1px solid #e2e9e2;
+    border-radius: 18px;
+    padding: 25px;
+    margin: 18px 0;
+    box-shadow: 0 8px 25px #183d2b0b;
+    min-width: 0;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.panel h3 {
+    margin-top: 20px;
+}
+
+/* ==============================
+   IMAGE UPLOAD
+============================== */
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 2px dashed #9dbca4;
+    background: #f7fbf7;
+    border-radius: 14px;
+    padding: 35px 20px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.upload-box:hover {
+    background: #eaf5eb;
+    border-color: #236b3c;
+}
+
+.upload-icon {
+    font-size: 35px;
+}
+
+.upload-box small,
+#fileName {
+    color: #718078;
+    overflow-wrap: anywhere;
+}
+
+.preview,
+.result-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    margin: 18px auto;
+    border-radius: 12px;
+}
+
+/* ==============================
+   FORM ELEMENTS
+============================== */
+
+.field-label {
+    display: block;
+    margin: 20px 0 7px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd8ce;
+    border-radius: 9px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #8bb99a;
+    border-color: #236b3c;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button,
+.primary,
+.secondary {
+    font-family: inherit;
+    font-size: 15px;
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover,
+.primary:hover,
+.secondary:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #80b891;
+    outline-offset: 3px;
+}
+
+.primary {
+    background: #236b3c;
+    color: white;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.secondary {
+    background: #e1f0e4;
+    color: #205b35;
+    margin-top: 16px;
+}
+
+/* ==============================
+   PREDICTION RESULT
+============================== */
+
+.prediction {
+    font-size: 24px;
+    font-weight: bold;
+    color: #236b3c;
+    overflow-wrap: anywhere;
+}
+
+.error,
+.warning {
+    background: #fff2df;
+    color: #8a4c00;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.note {
+    font-size: 13px;
+    color: #65756b;
+}
+
+/* ==============================
+   NEARBY AGRICULTURE HELP
+============================== */
+
+.nearby-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.nearby-grid > div {
+    background: #f7faf7;
+    padding: 18px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+#nearbyStatus {
+    color: #66766c;
+}
+
+.place {
+    padding: 12px 0;
+    border-bottom: 1px solid #e6ece6;
+    overflow-wrap: anywhere;
+}
+
+.place a {
+    color: #236b3c;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard-grid,
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dashboard-card,
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #183d2b0b;
+    min-width: 0;
+}
+
+.dashboard-card h3,
+.stat-card h3 {
+    color: #5b6d62;
+    font-size: 16px;
+}
+
+.dashboard-card p,
+.stat-card p {
+    color: #236b3c;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* ==============================
+   TABLE RESPONSIVENESS
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e9e2;
+}
+
+th {
+    background: #e7f2e9;
+    color: #1f3028;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #6b796f;
+    font-size: 13px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    .wrap {
+        margin: 20px auto;
+        padding: 0 16px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nearby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .top {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .wrap {
+        margin: 15px auto;
+        padding: 0 12px;
+    }
+
+    .hero {
+        padding: 20px 4px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .chips {
+        gap: 7px;
+    }
+
+    .chips span {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .panel {
+        padding: 17px;
+        margin: 14px 0;
+        border-radius: 13px;
+    }
+
+    .panel h2 {
+        font-size: 21px;
+    }
+
+    .upload-box {
+        padding: 25px 12px;
+    }
+
+    .upload-icon {
+        font-size: 30px;
+    }
+
+    .primary,
+    .secondary {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .dashboard-grid,
+    .stats-grid,
+    .nearby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card,
+    .stat-card {
+        padding: 17px;
+    }
+
+    .prediction {
+        font-size: 20px;
+    }
+
+    .preview,
+    .result-image {
+        max-height: 250px;
+    }
+
+    footer {
+        font-size: 12px;
+        padding: 20px 12px;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .chips span {
+        font-size: 11px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,286 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ text.app_title }}</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="top">
+  <div>
+    <span class="leaf">🌿</span>
+    <strong>{{ text.app_title }}</strong>
+  </div>
+  <span class="status">● {{ text.system_status }}</span>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <p class="eyebrow">FARMER SUPPORT • AI ASSISTED</p>
+
+    <h1>{{ text.hero_title }}</h1>
+
+    <p>{{ text.subtitle }}</p>
+
+    <div class="chips">
+      <span>{{ text.crop_categories }}</span>
+      <span>{{ text.ai_analysis }}</span>
+      <span>{{ text.local_support }}</span>
+    </div>
+  </section>
+
+  <!-- IMAGE UPLOAD SECTION -->
+  <section class="panel">
+
+    <h2>{{ text.choose_image }}</h2>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          id="uploadForm"
+          novalidate>
+
+      <label class="upload-box" for="fileInput">
+
+        <span class="upload-icon">📷</span>
+
+        <strong>{{ text.add_file }}</strong>
+
+        <small>{{ text.file_types }}</small>
+
+        <span id="fileName">
+          {{ text.no_image_selected }}
+        </span>
+
+      </label>
+
+      <input
+        id="fileInput"
+        type="file"
+        name="file"
+        accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+        hidden
+        required
+      >
+
+      <p id="uploadError"
+         class="error"
+         role="alert"
+         aria-live="polite"
+         hidden></p>
+
+      <img
+        id="imagePreview"
+        class="preview"
+        alt="{{ text.preview_alt }}"
+        hidden
+      >
+
+      <label class="field-label" for="language">
+        {{ text.preferred_language }}
+      </label>
+
+      <select id="language" name="language">
+        {% for name, code in languages.items() %}
+          <option value="{{ code }}"
+            {% if code == selected_language %}selected{% endif %}>
+            {{ name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <button class="primary" type="submit">
+        {{ text.predict_button }} →
+      </button>
+
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+  </section>
+
+  <!-- PREDICTION RESULT -->
+  {% if prediction %}
+
+  <section class="panel result">
+
+    <h2>{{ text.prediction }}</h2>
+
+    <div class="prediction">{{ prediction }}</div>
+
+    <p>
+      {{ text.confidence }}:
+      <strong>{{ '%.2f'|format(confidence) }}%</strong>
+    </p>
+
+    {% if is_low_confidence %}
+      <p class="warning">
+        {{ text.low_confidence_warning }}
+      </p>
+    {% endif %}
+
+    {% if image_url %}
+      <img class="result-image"
+           src="{{ image_url }}"
+           alt="{{ text.uploaded_leaf_alt }}">
+    {% endif %}
+
+    <h3>{{ text.top_matches }}</h3>
+
+    <ul>
+      {% for item in top_predictions %}
+        <li>
+          {{ item.label }} —
+          {{ '%.2f'|format(item.confidence) }}%
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if recommendation %}
+
+      <h3>{{ text.treatment }}</h3>
+
+      {% for key, label in [
+        ('cause',text.cause),
+        ('symptoms',text.symptoms),
+        ('organic_treatment',text.organic_treatment),
+        ('chemical_treatment',text.chemical_treatment),
+        ('prevention',text.prevention),
+        ('recovery_time',text.recovery_time)
+      ] %}
+
+        <p>
+          <strong>{{ label }}:</strong>
+          {{ recommendation[key] }}
+        </p>
+
+      {% endfor %}
+
+      <p class="note">
+        Please confirm uncertain results with a local agriculture expert before taking action.
+      </p>
+
+    {% endif %}
+
+  </section>
+
+  {% endif %}
+
+  <!-- NEARBY AGRICULTURE HELP -->
+  <section class="panel nearby">
+
+    <h2>{{ text.nearby_help }}</h2>
+
+    <p>{{ text.nearby_title }}</p>
+
+    <button id="findNearbyHelp"
+            class="secondary"
+            type="button">
+      {{ text.find_nearby }}
+    </button>
+
+    <p id="nearbyStatus" aria-live="polite">
+      {{ text.nearby_status }}
+    </p>
+
+    <div class="nearby-grid">
+
+      <div>
+        <h3>{{ text.fertilizer_shops }}</h3>
+        <div id="fertilizerShops"></div>
+      </div>
+
+      <div>
+        <h3>{{ text.agriculture_offices }}</h3>
+        <div id="agricultureOffices"></div>
+      </div>
+
+    </div>
+
+    <h3>{{ text.helplines }}</h3>
+    <div id="helplineNumbers"></div>
+
+    <h3>{{ text.map_links }}</h3>
+    <div id="fallbackLinks"></div>
+
+  </section>
+
+</main>
+
+<footer>
+  Crop Disease Prediction • AI results are advisory, not a confirmed field diagnosis.
+</footer>
+
+<script>
+  window.appText = {{ js_text | tojson }};
+  window.selectedLanguage = {{ selected_language | tojson }};
+</script>
+
+<!-- Upload validation -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("uploadForm");
+  const input = document.getElementById("fileInput");
+  const error = document.getElementById("uploadError");
+
+  if (!form || !input || !error) return;
+
+  const allowedExtensions = ["png", "jpg", "jpeg", "webp"];
+  const maxSize = 8 * 1024 * 1024;
+
+  form.addEventListener("submit", function (event) {
+
+    error.hidden = true;
+    error.textContent = "";
+
+    const file = input.files[0];
+
+    if (!file) {
+      event.preventDefault();
+      error.textContent = "Please select a leaf image first.";
+      error.hidden = false;
+      return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+      error.textContent = "Only PNG, JPG, JPEG and WEBP images are allowed.";
+      error.hidden = false;
+      return;
+    }
+
+    if (file.size > maxSize) {
+      event.preventDefault();
+      error.textContent = "Image size must not exceed 8 MB.";
+      error.hidden = false;
+      return;
+    }
+
+    if (file.size === 0) {
+      event.preventDefault();
+      error.textContent = "The selected image is empty.";
+      error.hidden = false;
+      return;
+    }
+
+  });
+
+});
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>
