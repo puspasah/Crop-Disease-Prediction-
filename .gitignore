@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Database files
+*.db
+*.sqlite3
+
+# Uploaded images
+static/uploads/*
+
+# Dataset
+**/plantvillage dataset/
