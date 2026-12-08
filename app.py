@@ -473,6 +473,7 @@ if os.path.isfile(MODEL_PATH):
     class_names = checkpoint["class_names"]
 
     model = models.mobilenet_v2(weights=None)
+    model = model.to(device)
     input_features = model.classifier[1].in_features
     model.classifier[1] = torch.nn.Linear(input_features, len(class_names))
     model.load_state_dict(checkpoint["model_state_dict"])
@@ -772,18 +773,24 @@ def build_nearby_help(latitude, longitude, language_code="en"):
     }
 
 
+
 def predict_image(image_path):
     if model is None:
-        raise RuntimeError("MobileNetV2 model file is missing. "
-            "Check model/crop_disease_model.pth")
+        raise RuntimeError(
+            "MobileNetV2 model file is missing. "
+            "Check model/crop_disease_model.pth"
+        )
+
     image = Image.open(image_path).convert("RGB")
     image_tensor = transform(image).unsqueeze(0).to(device)
 
-    with torch.no_grad():
+    with torch.inference_mode():
         outputs = model(image_tensor)
         probabilities = torch.nn.functional.softmax(outputs[0], dim=0)
         confidence, pred = torch.max(probabilities, 0)
-        top_confidences, top_indices = torch.topk(probabilities, k=3)
+        top_confidences, top_indices = torch.topk(
+            probabilities, k=min(3, len(class_names))
+        )
 
     top_predictions = [
         {
@@ -793,8 +800,11 @@ def predict_image(image_path):
         for top_confidence, index in zip(top_confidences, top_indices)
     ]
 
-    return clean_label(class_names[pred.item()]), confidence.item() * 100, top_predictions
-
+    return (
+        clean_label(class_names[pred.item()]),
+        confidence.item() * 100,
+        top_predictions
+    )
 
 @app.route("/nearby-help", methods=["POST"])
 def nearby_help():
